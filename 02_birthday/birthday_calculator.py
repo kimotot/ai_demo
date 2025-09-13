@@ -198,7 +198,10 @@ def main():
             # 追加情報
             print(f"\n📋 追加情報:")
             print(f"   - 今年の誕生日: {info['this_year_birthday'].strftime('%Y年%m月%d日')}")
-            print(f"   - 今年の誕生日は{'既に' if info['birthday_passed_this_year'] else 'まだ'}来ていません")
+            if info['birthday_passed_this_year']:
+                print(f"   - 今年の誕生日は既に来ています")
+            else:
+                print(f"   - 今年の誕生日はまだ来ていません")
             
             # 特別な日数
             if info['days_since_birth'] % 1000 == 0:
